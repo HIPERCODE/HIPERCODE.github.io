@@ -1,0 +1,608 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>HiperRP — Правила проекта</title>
+    <meta name="description" content="Правила RP проекта HiperRP для Minecraft: общие правила, РП-поведение, экономика, PVP/PVE, строительство, администрирование и санкции.">
+    
+    <!-- Favicon и логотип -->
+    <link rel="icon" type="image/x-icon" href="data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iMzIiIGhlaWdodD0iMzIiIHZpZXdCb3g9IjAgMCAzMiAzMiIgZmlsbD0ibm9uZSIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIj4KPHJlY3Qgd2lkdGg9IjMyIiBoZWlnaHQ9IjMyIiByeD0iNCIgZmlsbD0iIzVjZmY5NSIvPgo8cGF0aCBkPSJNOCA4aDZ2Nkg4Vjh6TTE4IDhoNnY2aC02Vjh6IiBmaWxsPSIjMGIwZjE0Ii8+CjxwYXRoIGQ9Ik0xNCAxNGg0djRoLTR2LTR6IiBmaWxsPSIjMGIwZjE0Ii8+Cjwvc3ZnPgo=">
+    <link rel="apple-touch-icon" href="data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iMTgwIiBoZWlnaHQ9IjE4MCIgdmlld0JveD0iMCAwIDE4MCAxODAiIGZpbGw9Im5vbmUiIHhtbG5zPSJodHRwOi8vd3d3LnczLm9yZy8yMDAwL3N2ZyI+CjxyZWN0IHdpZHRoPSIxODAiIGhlaWdodD0iMTgwIiByeD0iMjAiIGZpbGw9IiM1Y2ZmOTUiLz4KPHBhdGggZD0iTTQ1IDQ1aDM0djM0SDQ1VjQ1ek0xMDEgNDVoMzR2MzRoLTM0VjQ1eiIgZmlsbD0iIzBiMGYxNCIvPgo8cGF0aCBkPSJNNzkgNzloMjJ2MjJINzlWNzl6IiBmaWxsPSIjMGIwZjE0Ii8+Cjwvc3ZnPgo=">
+    
+    <style>
+        :root {
+            --bg: #0b0f14;
+            --surface: #0f1520;
+            --card: #121a27;
+            --primary: #5cff95;
+            --primary-2: #3ad072;
+            --accent: #8fd3ff;
+            --warn: #ffb84d;
+            --danger: #ff6b6b;
+            --text: #e6eef6;
+            --muted: #9bb3c7;
+            --border: rgba(255,255,255,0.08);
+            --glow: 0 0 40px rgba(92,255,149,0.25), 0 0 12px rgba(92,255,149,0.2);
+        }
+        [data-theme="light"] {
+            --bg: #f3f6fb;
+            --surface: #ffffff;
+            --card: #f8fbff;
+            --primary: #2fbf71;
+            --primary-2: #26a961;
+            --accent: #1565c0;
+            --warn: #f39c12;
+            --danger: #e74c3c;
+            --text: #13212e;
+            --muted: #4a6a85;
+            --border: rgba(0,0,0,0.08);
+            --glow: 0 0 0 rgba(0,0,0,0);
+        }
+
+        * { box-sizing: border-box; }
+        html, body { height: 100%; }
+        body {
+            margin: 0;
+            font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+            background: var(--bg);
+            color: var(--text);
+            line-height: 1.65;
+        }
+
+        /* Subtle voxel grid bg */
+        .bg-grid {
+            position: fixed;
+            inset: 0;
+            pointer-events: none;
+            background:
+              linear-gradient(90deg, transparent 23px, var(--border) 24px),
+              linear-gradient(0deg,  transparent 23px, var(--border) 24px);
+            background-size: 24px 24px;
+            opacity: .5;
+            z-index: 0;
+        }
+
+        header.site-header {
+            position: sticky;
+            top: 0;
+            z-index: 50;
+            background: linear-gradient(180deg, rgba(0,0,0,.45), rgba(0,0,0,.2)), var(--surface);
+            backdrop-filter: blur(8px);
+            border-bottom: 1px solid var(--border);
+        }
+        .header-inner {
+            max-width: 1200px; margin: 0 auto; padding: 14px 20px; display: flex; align-items: center; gap: 16px;
+        }
+        .logo {
+            display: inline-flex; align-items: center; gap: 10px; text-decoration: none;
+        }
+        .logo-mark {
+            width: 40px; height: 40px; border-radius: 8px; background:
+                radial-gradient(circle at 30% 35%, rgba(92,255,149,0.4), transparent 40%),
+                linear-gradient(135deg, var(--primary), var(--primary-2));
+            box-shadow: var(--glow);
+            position: relative;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 20px;
+            font-weight: bold;
+            color: #0b0f14;
+        }
+        .logo-mark::before {
+            content: "H";
+            font-family: "Segoe UI", sans-serif;
+            text-shadow: 0 1px 2px rgba(0,0,0,0.3);
+        }
+        .logo-title { font-weight: 800; letter-spacing: .5px; color: var(--text); }
+        .logo-sub { color: var(--muted); font-size: 12px; margin-top: -2px; }
+
+        .header-controls { margin-left: auto; display: flex; gap: 10px; }
+        .btn {
+            appearance: none; border: 1px solid var(--border); color: var(--text); background: var(--card);
+            padding: 10px 14px; border-radius: 10px; cursor: pointer;
+            transition: transform .15s ease, background .2s ease, border-color .2s ease;
+        }
+        .btn:hover { transform: translateY(-1px); border-color: rgba(255,255,255,0.18); }
+        .btn-primary { background: linear-gradient(135deg, var(--primary), var(--primary-2)); color: #0b0f14; font-weight: 700; box-shadow: var(--glow); border-color: transparent; }
+
+        .container { max-width: 1200px; margin: 0 auto; padding: 24px 20px; position: relative; z-index: 1; }
+
+        /* Hero */
+        .hero {
+            display: grid; grid-template-columns: 1.2fr .8fr; gap: 28px; align-items: center;
+            padding: 28px; border: 1px solid var(--border); border-radius: 18px; background:
+                radial-gradient(1200px 600px at -10% -20%, rgba(92,255,149,.08), transparent 70%),
+                radial-gradient(800px 400px at 120% -10%, rgba(143,211,255,.08), transparent 60%),
+                var(--surface);
+        }
+        .hero h1 { font-size: 36px; line-height: 1.15; margin: 0 0 8px; }
+        .hero p { color: var(--muted); margin: 0 0 14px; }
+        .hero .badges { display: flex; flex-wrap: wrap; gap: 10px; }
+        .badge {
+            padding: 6px 10px; border-radius: 999px; border: 1px solid var(--border); background: var(--card); color: var(--muted); font-size: 12px;
+        }
+        .hero-art {
+            aspect-ratio: 16 / 10; border-radius: 14px; border: 1px solid var(--border); background:
+                conic-gradient(from 45deg, rgba(92,255,149,.15), rgba(143,211,255,.15), rgba(92,255,149,.15)),
+                repeating-conic-gradient(#0000 0 10deg, rgba(255,255,255,.04) 10deg 20deg);
+            position: relative; overflow: hidden;
+        }
+        .cube { /* floating voxel */
+            position: absolute; width: 56px; height: 56px; background: linear-gradient(135deg, var(--primary), var(--primary-2)); border-radius: 8px; box-shadow: var(--glow);
+            animation: float 6s ease-in-out infinite;
+        }
+        .cube::after { content: ""; position: absolute; inset: 0; border-radius: 8px; border: 1px solid rgba(0,0,0,.15); }
+        .cube.c1 { top: 16%; left: 14%; animation-delay: 0s; }
+        .cube.c2 { top: 58%; left: 68%; animation-delay: .6s; background: linear-gradient(135deg, var(--accent), #77bfff); }
+        .cube.c3 { top: 72%; left: 22%; animation-delay: .3s; background: linear-gradient(135deg, #ffd166, var(--warn)); }
+        @keyframes float { 0%,100% { transform: translateY(0) rotate(0deg); } 50% { transform: translateY(-10px) rotate(3deg); } }
+
+        /* Top nav chips */
+        .toc { margin: 22px 0; display: flex; gap: 10px; flex-wrap: wrap; }
+        .toc a { text-decoration: none; color: var(--text); border: 1px solid var(--border); padding: 10px 12px; border-radius: 12px; background: var(--card); font-size: 14px; }
+        .toc a:hover { border-color: rgba(255,255,255,0.18); }
+
+        /* Search */
+        .search { display: flex; gap: 10px; margin: 18px 0 26px; }
+        .search input {
+            flex: 1; padding: 12px 14px; border-radius: 12px; border: 1px solid var(--border); background: var(--surface); color: var(--text);
+        }
+
+        /* Sections */
+        section.rule-section { margin: 28px 0; }
+        .section-head { display: flex; align-items: center; gap: 12px; margin-bottom: 16px; }
+        .section-icon { width: 36px; height: 36px; display: grid; place-items: center; border-radius: 8px; background: var(--card); border: 1px solid var(--border); box-shadow: inset 0 -8px 24px rgba(0,0,0,.15); }
+        .section-title { font-size: 22px; margin: 0; }
+        .section-desc { color: var(--muted); margin: 2px 0 0; }
+
+        .cards { display: grid; grid-template-columns: repeat(12, 1fr); gap: 14px; }
+        .card {
+            grid-column: span 6; background: var(--card); border: 1px solid var(--border); border-radius: 14px; padding: 16px; transition: transform .15s ease, box-shadow .2s ease;
+        }
+        .card:hover { transform: translateY(-2px); box-shadow: 0 10px 30px rgba(0,0,0,.22); }
+        .rule-item h4 { margin: 0 0 6px; font-size: 16px; }
+        .rule-item p { margin: 0; color: var(--muted); }
+        .tag { display: inline-block; padding: 4px 8px; border-radius: 999px; font-size: 12px; border: 1px solid var(--border); background: rgba(255,255,255,.04); color: var(--muted); }
+
+        /* Accordion (FAQ / details) */
+        details.accordion { background: var(--card); border: 1px solid var(--border); border-radius: 12px; padding: 12px 14px; }
+        details.accordion + details.accordion { margin-top: 10px; }
+        details.accordion summary { list-style: none; cursor: pointer; display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+        details.accordion summary::-webkit-details-marker { display: none; }
+        .summary-title { font-weight: 600; }
+        .chev { transition: transform .2s ease; }
+        details[open] .chev { transform: rotate(180deg); }
+        .accordion-content { color: var(--muted); padding: 8px 0 0; }
+
+        /* Sanctions table */
+        .table-wrap { overflow: auto; border: 1px solid var(--border); border-radius: 12px; background: var(--surface); }
+        table { width: 100%; border-collapse: collapse; min-width: 720px; }
+        th, td { padding: 12px 14px; border-bottom: 1px solid var(--border); text-align: left; }
+        th { background: linear-gradient(180deg, rgba(255,255,255,.03), rgba(255,255,255,.0)); font-weight: 700; }
+        tr:hover td { background: rgba(255,255,255,.02); }
+        .pen-warn { color: var(--warn); font-weight: 700; }
+        .pen-mute { color: var(--accent); font-weight: 700; }
+        .pen-ban { color: var(--danger); font-weight: 800; }
+
+        /* Gallery cards */
+        .gallery { display: grid; grid-template-columns: repeat(12, 1fr); gap: 14px; }
+        .gallery-card { grid-column: span 4; background: var(--card); border: 1px solid var(--border); border-radius: 14px; overflow: hidden; }
+        .gallery-img { aspect-ratio: 16/9; background:
+            linear-gradient(135deg, rgba(92,255,149,.25), rgba(143,211,255,.25)),
+            repeating-linear-gradient(45deg, rgba(0,0,0,.12) 0 6px, rgba(255,255,255,.06) 6px 12px);
+        }
+        .gallery-body { padding: 12px 14px; }
+        .gallery-body h4 { margin: 0 0 6px; font-size: 16px; }
+        .gallery-body p { margin: 0; color: var(--muted); font-size: 14px; }
+
+        footer.site-footer { margin: 28px 0 40px; padding-top: 16px; border-top: 1px solid var(--border); color: var(--muted); text-align: center; }
+        .doc-link { color: var(--accent); text-decoration: none; }
+
+        /* Responsive */
+        @media (max-width: 920px) {
+            .hero { grid-template-columns: 1fr; }
+            .cards .card { grid-column: span 12; }
+            .gallery .gallery-card { grid-column: span 6; }
+        }
+        @media (max-width: 600px) {
+            .gallery .gallery-card { grid-column: span 12; }
+        }
+    </style>
+</head>
+<body>
+    <div class="bg-grid"></div>
+    <header class="site-header">
+        <div class="header-inner">
+            <a class="logo" href="#top">
+                <div class="logo-mark" aria-label="HiperRP Logo"></div>
+                <div>
+                    <div class="logo-title">HiperRP — Правила</div>
+                    <div class="logo-sub">Minecraft RolePlay Project</div>
+                </div>
+            </a>
+            <div class="header-controls">
+                <button class="btn" id="themeToggle" aria-label="Сменить тему">🌓 Тема</button>
+                <a class="btn btn-primary" href="#sanctions">Санкции</a>
+            </div>
+        </div>
+    </header>
+
+    <main class="container" id="top">
+        <section class="hero">
+            <div>
+                <h1>Правила RP проекта для Minecraft</h1>
+                <p>Свод правил и гайд по поведению на сервере HiperRP. Соблюдай атмосферу ролевой игры, уважай других игроков и следуй структуре сервера.</p>
+                <div class="badges">
+                    <span class="badge">RP Core</span>
+                    <span class="badge">Fair Play</span>
+                    <span class="badge">Community First</span>
+                    <span class="badge">v1.0</span>
+                </div>
+                <nav class="toc" aria-label="Оглавление">
+                    <a href="#general">Общие</a>
+                    <a href="#roleplay">РП-поведение</a>
+                    <a href="#economy">Экономика</a>
+                    <a href="#building">Строительство</a>
+                    <a href="#pvp">PVP/PVE</a>
+                    <a href="#admin">Администрирование</a>
+                    <a href="#sanctions">Санкции</a>
+                    <a href="#faq">FAQ</a>
+                </nav>
+                <div class="search">
+                    <input id="searchInput" type="search" placeholder="Поиск по правилам (например: метагейм, гриф)..." aria-label="Поиск по правилам">
+                </div>
+            </div>
+            <div class="hero-art" aria-hidden="true">
+                <div class="cube c1"></div>
+                <div class="cube c2"></div>
+                <div class="cube c3"></div>
+            </div>
+        </section>
+
+        <section id="general" class="rule-section">
+            <div class="section-head">
+                <div class="section-icon">🧱</div>
+                <div>
+                    <h2 class="section-title">1. Общие правила</h2>
+                    <p class="section-desc">Базовые требования к поведению и коммуникации на сервере.</p>
+                </div>
+            </div>
+            <div class="cards" data-section="general">
+                <article class="card rule-item">
+                    <span class="tag">Этика</span>
+                    <h4>1.1 Уважение к игрокам и персоналу</h4>
+                    <p>Запрещены оскорбления, токсичность, дискриминация, провокации — как в чате, так и в голосе.</p>
+                </article>
+                <article class="card rule-item">
+                    <span class="tag">Чат</span>
+                    <h4>1.2 Запрещённый контент</h4>
+                    <p>NSFW, политические и религиозные провокации, спам/флуд, реклама сторонних проектов — запрещены.</p>
+                </article>
+                <article class="card rule-item">
+                    <span class="tag">Техподдержка</span>
+                    <h4>1.3 Репорты и апелляции</h4>
+                    <p>Любые жалобы оформляются в установленных каналах. Самосуд и инициативные наказания недопустимы.</p>
+                </article>
+                <article class="card rule-item">
+                    <span class="tag">Клиент</span>
+                    <h4>1.4 Запрещённые модификации</h4>
+                    <p>Читы, макросы, X-Ray и иные нечестные преимущества — запрещены. Разрешён только Whitelist модов.</p>
+                </article>
+            </div>
+        </section>
+
+        <section id="roleplay" class="rule-section">
+            <div class="section-head">
+                <div class="section-icon">🎭</div>
+                <div>
+                    <h2 class="section-title">2. Ролевое поведение</h2>
+                    <p class="section-desc">Иммерсивная игра, логика персонажа и отсутствие powergaming/metagaming.</p>
+                </div>
+            </div>
+            <div class="cards" data-section="roleplay">
+                <article class="card rule-item">
+                    <span class="tag">Metagaming</span>
+                    <h4>2.1 Метагейм запрещён</h4>
+                    <p>Запрещено использовать OOC-информацию в IC-контексте. Разделяй игрока и персонажа.</p>
+                </article>
+                <article class="card rule-item">
+                    <span class="tag">Powergaming</span>
+                    <h4>2.2 Пауэргейм запрещён</h4>
+                    <p>Нельзя навязывать действия другим персонажам или игнорировать физические ограничения мира.</p>
+                </article>
+                <article class="card rule-item">
+                    <span class="tag">FearRP</span>
+                    <h4>2.3 Страх и риск</h4>
+                    <p>Персонаж должен бояться последствий. Рискуй обоснованно и признавай проигрышные ситуации.</p>
+                </article>
+                <article class="card rule-item">
+                    <span class="tag">RP-чат</span>
+                    <h4>2.4 Разделение каналов</h4>
+                    <p>IC и OOC-каналы не смешиваются. Нарушение ведёт к предупреждениям и санкциям.</p>
+                </article>
+            </div>
+        </section>
+
+        <section id="economy" class="rule-section">
+            <div class="section-head">
+                <div class="section-icon">💎</div>
+                <div>
+                    <h2 class="section-title">3. Экономика</h2>
+                    <p class="section-desc">Честная торговля, налоги, аукционы и правила владения.</p>
+                </div>
+            </div>
+            <div class="cards" data-section="economy">
+                <article class="card rule-item">
+                    <span class="tag">Торговля</span>
+                    <h4>3.1 Честные сделки</h4>
+                    <p>Запрещён обман в сделках, подмена лотов и манипуляции ценами вне правил рынка.</p>
+                </article>
+                <article class="card rule-item">
+                    <span class="tag">Собственность</span>
+                    <h4>3.2 Защита владений</h4>
+                    <p>Гриферство, воровство и кража сундуков без RP-контекста — запрещены.</p>
+                </article>
+                <article class="card rule-item">
+                    <span class="tag">Аукционы</span>
+                    <h4>3.3 Аукционные торги</h4>
+                    <p>Только через официальные площадки. Шаг ставки и время — по регламенту.</p>
+                </article>
+                <article class="card rule-item">
+                    <span class="tag">Налоги</span>
+                    <h4>3.4 Налоги и сборы</h4>
+                    <p>Оплачиваются по расписанию. Уклонение ведёт к конфискации или штрафам.</p>
+                </article>
+            </div>
+        </section>
+
+        <section id="building" class="rule-section">
+            <div class="section-head">
+                <div class="section-icon">🏗️</div>
+                <div>
+                    <h2 class="section-title">4. Строительство</h2>
+                    <p class="section-desc">Стиль, территориальное планирование и запрет ломающих иммерсию построек.</p>
+                </div>
+            </div>
+            <div class="cards" data-section="building">
+                <article class="card rule-item">
+                    <span class="tag">Стиль</span>
+                    <h4>4.1 Тематичность</h4>
+                    <p>Постройки должны соответствовать сеттингу. Кубоид-фермы на виду — запрещены.</p>
+                </article>
+                <article class="card rule-item">
+                    <span class="tag">Земля</span>
+                    <h4>4.2 Зонирование</h4>
+                    <p>Строй в рамках выделенной территории. Не нарушай чужие границы без согласования.</p>
+                </article>
+                <article class="card rule-item">
+                    <span class="tag">Оптимизация</span>
+                    <h4>4.3 Лаг-машины</h4>
+                    <p>Запрещены конструкции, создающие нагрузку на сервер (бесконечные фермы, спавн-ловушки).</p>
+                </article>
+                <article class="card rule-item">
+                    <span class="tag">Инфраструктура</span>
+                    <h4>4.4 Публичные объекты</h4>
+                    <p>Дороги, мосты и хабы согласуются с администрацией. Поддерживай целостность города.</p>
+                </article>
+            </div>
+        </section>
+
+        <section id="pvp" class="rule-section">
+            <div class="section-head">
+                <div class="section-icon">⚔️</div>
+                <div>
+                    <h2 class="section-title">5. PVP / PVE</h2>
+                    <p class="section-desc">Баланс боёв, войны фракций и правила ограблений.</p>
+                </div>
+            </div>
+            <div class="cards" data-section="pvp">
+                <article class="card rule-item">
+                    <span class="tag">PVP</span>
+                    <h4>5.1 Согласованные стычки</h4>
+                    <p>PVP в городе — только по RP-поводу или событию. Случайные убийства караются.</p>
+                </article>
+                <article class="card rule-item">
+                    <span class="tag">Ограбление</span>
+                    <h4>5.2 Ограбления и налёты</h4>
+                    <p>Разрешены лишь в рамках сценария и без злоупотребления. Максимум лута и условия — по регламенту.</p>
+                </article>
+                <article class="card rule-item">
+                    <span class="tag">Респавн</span>
+                    <h4>5.3 Камп у респавна</h4>
+                    <p>Запрещён любой кемп/фарм на точке возрождения. Дай игроку вернуться в игру.</p>
+                </article>
+                <article class="card rule-item">
+                    <span class="tag">События</span>
+                    <h4>5.4 Ивенты</h4>
+                    <p>На ивентах действуют специальные правила организатора. Следи за объявлениями.</p>
+                </article>
+            </div>
+        </section>
+
+        <section id="admin" class="rule-section">
+            <div class="section-head">
+                <div class="section-icon">🛡️</div>
+                <div>
+                    <h2 class="section-title">6. Администрирование</h2>
+                    <p class="section-desc">Политика модерации, эскалация наказаний и прозрачность решений.</p>
+                </div>
+            </div>
+            <div class="cards" data-section="admin">
+                <article class="card rule-item">
+                    <span class="tag">Персонал</span>
+                    <h4>6.1 Неприкосновенность судейства</h4>
+                    <p>Давление на модераторов и обход наказаний — отягчают вину и усиливают санкции.</p>
+                </article>
+                <article class="card rule-item">
+                    <span class="tag">Прозрачность</span>
+                    <h4>6.2 Логи и доказательства</h4>
+                    <p>Решения принимаются на основе логов и записей. Подделка/монтаж — сурово наказываются.</p>
+                </article>
+                <article class="card rule-item">
+                    <span class="tag">Эскалация</span>
+                    <h4>6.3 Система предупреждений</h4>
+                    <p>Warn → TempMute/TempBan → PermBan при систематических нарушениях.</p>
+                </article>
+                <article class="card rule-item">
+                    <span class="tag">Конфликт</span>
+                    <h4>6.4 Разрешение споров</h4>
+                    <p>Используй треды/тикеты. Публичные конфликты в чате — отдельное нарушение.</p>
+                </article>
+            </div>
+        </section>
+
+        <section class="rule-section" aria-label="Визуальные элементы проекта">
+            <div class="section-head">
+                <div class="section-icon">🖼️</div>
+                <div>
+                    <h2 class="section-title">Визуальная галерея</h2>
+                    <p class="section-desc">Концепты и декоративные карточки.</p>
+                </div>
+            </div>
+            <div class="gallery">
+                <div class="gallery-card">
+                    <div class="gallery-img" role="img" aria-label="Городской хаб"></div>
+                    <div class="gallery-body">
+                        <h4>Городской хаб</h4>
+                        <p>Центральная площадь, афиши RP-событий и торговые лавки.</p>
+                    </div>
+                </div>
+                <div class="gallery-card">
+                    <div class="gallery-img" role="img" aria-label="Фракционные земли"></div>
+                    <div class="gallery-body">
+                        <h4>Фракционные земли</h4>
+                        <p>Базы фракций с уникальной тематикой и стилем построек.</p>
+                    </div>
+                </div>
+                <div class="gallery-card">
+                    <div class="gallery-img" role="img" aria-label="Ивент-арена"></div>
+                    <div class="gallery-body">
+                        <h4>Ивент-арена</h4>
+                        <p>Площадка для событий, турниров и командных активностей.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="sanctions" class="rule-section">
+            <div class="section-head">
+                <div class="section-icon">⚖️</div>
+                <div>
+                    <h2 class="section-title">Санкции</h2>
+                    <p class="section-desc">Примеры мер наказаний. Точное наказание определяется модератором с учётом контекста.</p>
+                </div>
+            </div>
+            <div class="table-wrap">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Нарушение</th>
+                            <th>Первое</th>
+                            <th>Повторное</th>
+                            <th>Тяжёлый случай</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>Токсичность, оскорбления</td>
+                            <td class="pen-warn">Мут 30м</td>
+                            <td class="pen-mute">Бан 1–24ч</td>
+                            <td class="pen-ban">Бан 1–7д</td>
+                        </tr>
+                        <tr>
+                            <td>Метагейм / Пауэргейм</td>
+                            <td class="pen-warn">Бан 4–7ч</td>
+                            <td class="pen-mute">Бан 12–48ч</td>
+                            <td class="pen-ban">Бан 7–30д</td>
+                        </tr>
+                        <tr>
+                            <td>Гриферство / Кражи без RP</td>
+                            <td class="pen-mute">Бан 24–72ч</td>
+                            <td class="pen-ban">Бан 7–14д</td>
+                            <td class="pen-ban">ПермаБан</td>
+                        </tr>
+                        <tr>
+                            <td>Читы / X-Ray</td>
+                            <td class="pen-ban">ПермаБан</td>
+                            <td class="pen-ban">—</td>
+                            <td class="pen-ban">—</td>
+                        </tr>
+                        <tr>
+                            <td>Оскорбление сервера / Проекта</td>
+                            <td class="pen-warn">Предупреждение/Бан 1-3ч</td>
+                            <td class="pen-mute">ПермаБан</td>
+                            <td class="pen-ban">—</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </section>
+
+        <section id="faq" class="rule-section">
+            <div class="section-head">
+                <div class="section-icon">❓</div>
+                <div>
+                    <h2 class="section-title">Частые вопросы</h2>
+                    <p class="section-desc">Ответы на популярные вопросы по правилам и их применению.</p>
+                </div>
+            </div>
+            <details class="accordion">
+                <summary><span class="summary-title">Как подать жалобу правильно?</span> <span class="chev">▾</span></summary>
+                <div class="accordion-content">Находясь в игре через чат подай заявление используя собачку, пример: @ NonRP!!!.</div>
+				<div class="accordion-content">Либо же Если вы вдруг заметили нарушение со стороны администратора, то подайте жалобу в дискорд сервере</div>
+            </details>
+            <details class="accordion">
+                <summary><span class="summary-title">Можно ли оспорить наказание?</span> <span class="chev">▾</span></summary>
+                <div class="accordion-content">Да. Подай апелляцию в соответствующем дискорд канале. Решение пересматривается другим модератором.</div>
+            </details>
+            <details class="accordion">
+                <summary><span class="summary-title">Где найти полный регламент?</span> <span class="chev">▾</span></summary>
+                <div class="accordion-content">Пока что в разработке.</div>
+            </details>
+        </section>
+
+        <footer class="site-footer">
+            HiperProject 2020-2025
+        </footer>
+    </main>
+
+    <script>
+        (function(){
+            const root = document.documentElement;
+            const btn = document.getElementById('themeToggle');
+            const key = 'mc-theme';
+            const saved = localStorage.getItem(key);
+            if (saved === 'light') { root.setAttribute('data-theme','light'); }
+            btn.addEventListener('click', () => {
+                const light = root.getAttribute('data-theme') === 'light';
+                root.setAttribute('data-theme', light ? 'dark' : 'light');
+                localStorage.setItem(key, light ? 'dark' : 'light');
+            });
+        })();
+
+        document.querySelectorAll('a[href^="#"]').forEach(a=>{
+            a.addEventListener('click', e=>{
+                const id = a.getAttribute('href');
+                if (!id || id === '#') return;
+                const el = document.querySelector(id);
+                if (el) { e.preventDefault(); el.scrollIntoView({behavior:'smooth', block:'start'}); }
+            });
+        });
+
+        (function(){
+            const input = document.getElementById('searchInput');
+            const items = Array.from(document.querySelectorAll('.rule-item'));
+            function norm(s){ return (s||'').toLowerCase().normalize('NFD').replace(/\p{Diacritic}/gu,''); }
+            input.addEventListener('input', () => {
+                const q = norm(input.value);
+                items.forEach(it => {
+                    const txt = norm(it.textContent);
+                    it.style.display = txt.includes(q) ? '' : 'none';
+                });
+            });
+        })();
+    </script>
+</body>
+</html>
